@@ -5,7 +5,7 @@ English | [日本語](DEVELOPMENT.jp.md)
 Use Xcode 26 or newer with Swift 6.2 or newer. The app targets iOS 17 and supports iPhone and iPad. The local SSHCore and TerminalCore packages can also be tested on macOS 14 or newer.
 
 ```sh
-brew install xcodegen zig
+brew install xcodegen
 make bootstrap
 open iOSSH.xcodeproj
 ```
@@ -14,7 +14,7 @@ Install the Metal compiler component if Xcode reports it missing: `xcodebuild -d
 
 The generated Xcode project is committed, so XcodeGen is only needed for regeneration. Change `project.yml` first, then run `xcodegen generate`. Commit `Package.resolved` files with dependency changes.
 
-Zig is needed to build, not only to trial, libghostty-vt. The app target depends on `GhosttyEngine`, whose binary target resolves to `build/vendor/ghostty-vt.xcframework`, and `build/` is not in the repository — so on a fresh clone package resolution fails until that xcframework exists. `make bootstrap` therefore runs `scripts/build_ghostty_vt.sh` when the xcframework is missing, which clones the pinned Ghostty revision and compiles it with Zig. That takes several minutes; later bootstraps skip it because the directory is already there. Delete `build/vendor/ghostty-vt.xcframework` to rebuild after moving `GHOSTTY_REF` in that script.
+Zig is needed to build, not only to trial, libghostty-vt. The app target depends on `GhosttyEngine`, whose binary target resolves to `build/vendor/ghostty-vt.xcframework`, and `build/` is not in the repository — so on a fresh clone package resolution fails until that xcframework exists. `make bootstrap` therefore runs `scripts/build_ghostty_vt.sh` when the xcframework is missing, which clones the pinned Ghostty revision and compiles it with Zig. That takes several minutes; later bootstraps skip it because the directory is already there. Delete `build/vendor/ghostty-vt.xcframework` to rebuild after moving `GHOSTTY_REF` in that script. The script reuses Zig 0.16.0 if it is on PATH; otherwise on macOS it downloads and verifies the pinned release.
 
 ```sh
 make build                         # Unsigned simulator build

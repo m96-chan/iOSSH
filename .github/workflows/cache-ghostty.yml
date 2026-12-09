@@ -34,6 +34,4 @@ jobs:
           key: ghostty-vt-${{ hashFiles('scripts/build_ghostty_vt.sh') }}
       - name: Build libghostty-vt
         if: steps.ghostty.outputs.cache-hit != 'true'
-        run: |
-          brew install zig
-          scripts/build_ghostty_vt.sh
+        run: scripts/build_ghostty_vt.sh
