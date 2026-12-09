@@ -16,7 +16,7 @@ bootstrap:
 	# Package resolution reads GhosttyEngine's binary target, so the xcframework has to exist
 	# before xcodegen and xcodebuild run. Building it takes minutes, so skip it once it is there;
 	# delete it to pick up a moved GHOSTTY_REF.
-	@test -d $(GHOSTTY_XCFRAMEWORK) || { command -v zig >/dev/null || { echo "Install Zig: brew install zig"; exit 1; }; scripts/build_ghostty_vt.sh; }
+	@test -d $(GHOSTTY_XCFRAMEWORK) || scripts/build_ghostty_vt.sh
 	xcodegen generate
 	xcodebuild -resolvePackageDependencies -project iOSSH.xcodeproj -scheme iOSSH
 
