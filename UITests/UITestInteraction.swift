@@ -38,6 +38,21 @@ extension XCUIElement {
     func typeWhenReady(_ text: String, timeout: TimeInterval = 20,
                        file: StaticString = #filePath, line: UInt = #line) throws {
         try tapWhenReady(timeout: timeout, file: file, line: line)
+        // A tap can be dropped as the keyboard changes layout (e.g. Name → URL).
+        // Check the same focus attribute XCTest uses for typing before sending any
+        // text. Retrying typeText itself would record a failure or duplicate input.
+        let focused = NSPredicate(format: "hasKeyboardFocus == true")
+        if !focused.evaluate(with: self) {
+            try tapWhenReady(timeout: timeout, file: file, line: line)
+            let deadline = Date().addingTimeInterval(timeout)
+            while !focused.evaluate(with: self) {
+                guard Date() < deadline else {
+                    XCTFail("\(self) never gained keyboard focus", file: file, line: line)
+                    throw UITestInteractionError.noKeyboardFocus(String(describing: self))
+                }
+                Thread.sleep(forTimeInterval: 0.1)
+            }
+        }
         typeText(text)
     }
 
@@ -63,9 +78,11 @@ extension XCUIElement {
 
 enum UITestInteractionError: Error, CustomStringConvertible {
     case neverBecameHittable(String)
+    case noKeyboardFocus(String)
 
     var description: String {
         switch self {
+        case let .noKeyboardFocus(element): return "\(element) never gained keyboard focus"
         case let .neverBecameHittable(element): return "\(element) never became hittable"
         }
     }
