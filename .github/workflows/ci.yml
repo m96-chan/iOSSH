@@ -90,9 +90,7 @@ jobs:
       # cache-ghostty.yml for why a pull request can now expect to restore rather than build it.
       - name: Build libghostty-vt
         if: steps.ghostty.outputs.cache-hit != 'true'
-        run: |
-          brew install zig
-          scripts/build_ghostty_vt.sh
+        run: scripts/build_ghostty_vt.sh
       # After the xcframework exists, because GhosttyEngine's tests link against it.
       - name: Test SSH, terminal and Ghostty packages
         run: make test
@@ -116,9 +114,7 @@ jobs:
           key: ghostty-vt-${{ hashFiles('scripts/build_ghostty_vt.sh') }}
       - name: Build libghostty-vt
         if: steps.ghostty.outputs.cache-hit != 'true'
-        run: |
-          brew install zig
-          scripts/build_ghostty_vt.sh
+        run: scripts/build_ghostty_vt.sh
       # A concrete simulator, not `generic/platform=iOS Simulator`. AppTests reaches into the
       # app with `@testable import iOSSH`, and against the generic destination that fails with
       # "unable to resolve module dependency: 'iOSSH'" — the generic destination builds for more

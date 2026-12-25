@@ -5,7 +5,7 @@
 Xcode 26 以降、Swift 6.2 以降を使用する。アプリの対応 OS は iOS 17 以降で、iPhone / iPad 両方に対応。SSHCore と TerminalCore は macOS 14 以降でも単体テストできる。
 
 ```sh
-brew install xcodegen zig
+brew install xcodegen
 make bootstrap
 open iOSSH.xcodeproj
 ```
@@ -14,7 +14,7 @@ Metal コンパイラがないと表示されたら `xcodebuild -downloadCompone
 
 生成済み Xcode プロジェクトはコミットする。XcodeGen は再生成時のみ必要。`project.yml` を編集してから `xcodegen generate` を実行し、依存関係を変更した場合は `Package.resolved` もコミットする。
 
-Zig は libghostty-vt を試すためではなく、ビルドするために必要である。アプリのターゲットは `GhosttyEngine` に依存し、その binary target は `build/vendor/ghostty-vt.xcframework` を指す。`build/` はリポジトリに含まれないため、クローン直後はこの xcframework がなく、パッケージ解決が失敗する。そのため `make bootstrap` は xcframework がないときだけ `scripts/build_ghostty_vt.sh` を実行し、固定した Ghostty のリビジョンを取得して Zig でビルドする。数分かかるが、二回目以降はディレクトリが残っているので省略される。`scripts/build_ghostty_vt.sh` の `GHOSTTY_REF` を変更したときは、`build/vendor/ghostty-vt.xcframework` を削除して再ビルドする。
+Zig は libghostty-vt を試すためではなく、ビルドするために必要である。アプリのターゲットは `GhosttyEngine` に依存し、その binary target は `build/vendor/ghostty-vt.xcframework` を指す。`build/` はリポジトリに含まれないため、クローン直後はこの xcframework がなく、パッケージ解決が失敗する。そのため `make bootstrap` は xcframework がないときだけ `scripts/build_ghostty_vt.sh` を実行し、固定した Ghostty のリビジョンを取得して Zig でビルドする。数分かかるが、二回目以降はディレクトリが残っているので省略される。`scripts/build_ghostty_vt.sh` の `GHOSTTY_REF` を変更したときは、`build/vendor/ghostty-vt.xcframework` を削除して再ビルドする。 PATH に Zig 0.16.0 があればそれを使い、なければ macOS では固定版をダウンロードしてチェックサムを検証する。
 
 ```sh
 make build                         # 署名なしのシミュレータ向けビルド
